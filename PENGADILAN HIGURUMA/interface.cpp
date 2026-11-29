@@ -1,573 +1,381 @@
 #include "interface.h"
 
-void menu(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu utama ditampilkan dan pilihan pengguna diproses */
-{
-    system("cls");
-    int pilih;
-    cout<< "================================================"<< endl;
-    cout<< "||      Sistem Informasi Akademik (SIAKAD)    ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 1. Fitur umum                              ||"<< endl;
-    cout<< "|| 2. Fitur Khusus                            ||"<< endl;
-    cout<< "|| 3. Fitur Bonus                             ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 0. exit                                    ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "Pilih : "; cin>>pilih;
-    switch(pilih) {
-        case 1:
-            // tambahkan codemu disini
+void tampilkanSemuaData(ListHakim LH, ListTerdakwa LT, BST T) {
+    cout << "\n================ DAFTAR HAKIM (PARENT - SLL) ================" << endl;
+    printInfoHakim(LH);
 
+    cout << "\n=============== DAFTAR TERDAKWA (CHILD - SLL) ===============" << endl;
+    printInfoTerdakwa(LT);
 
+    cout << "\n======== DAFTAR PENANGANAN PERKARA (RELASI - DLL) ===========" << endl;
+    if (isEmptyHakim(LH)) {
+        cout << "Belum ada data hakim dan perkara." << endl;
+    } else {
+        adrHakim H = LH.first;
+        while (H != nullptr) {
+            cout << "Hakim: " << H->info.nama << " [" << H->info.id_hakim << "]" << endl;
+            printInfoPerkara(H->listPerkara);
+            H = H->next;
+        }
+    }
 
-            // =================================
-            menuFiturUmum(LM,LMK,T);
-            break;
-        case 2:
-            // tambahkan codemu disini
+    cout << "\n========== PUTUSAN PERSIDANGAN (BST - IN ORDER) =============" << endl;
+    if (isEmptyBST(T)) {
+        cout << "Data putusan BST kosong." << endl;
+    } else {
+        printInOrder(T.root);
+    }
+    cout << "=============================================================\n" << endl;
+}
 
+void menuHakim(ListHakim &LH) {
+    int pilih = -1;
+    while (pilih != 0) {
+        cout << "\n--- MENU HAKIM (PARENT - SLL) ---" << endl;
+        cout << "1. Tambah Hakim" << endl;
+        cout << "2. Tampilkan Semua Hakim" << endl;
+        cout << "3. Cari Hakim (by ID)" << endl;
+        cout << "4. Hapus Hakim (by ID)" << endl;
+        cout << "0. Kembali" << endl;
+        cout << "Pilih: ";
+        cin >> pilih;
 
-
-            // =================================
-            menuFiturKhusus(LM,LMK,T);
-            break;
-        case 3:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturBonus(LM,LMK,T);
-            break;
-            case 0:
-        break;
-      default:
-        menu(LM,LMK,T);
+        if (pilih == 1) {
+            cout << "(Gunakan tanda _ sebagai pengganti spasi)" << endl;
+            infotypeHakim x = inputDataHakim();
+            if (findHakim(LH, x.id_hakim) != nullptr) {
+                cout << "Gagal: ID Hakim sudah terdaftar." << endl;
+            } else {
+                insertLastHakim(LH, alokasiHakim(x));
+                cout << "Data hakim berhasil ditambahkan." << endl;
+            }
+        } else if (pilih == 2) {
+            printInfoHakim(LH);
+        } else if (pilih == 3) {
+            string id;
+            cout << "Masukkan ID Hakim: ";
+            cin >> id;
+            adrHakim H = findHakim(LH, id);
+            if (H != nullptr) {
+                cout << "Ditemukan: [" << H->info.id_hakim << "] " << H->info.nama
+                     << " | " << H->info.jabatan << " | " << H->info.pengadilan << endl;
+            } else {
+                cout << "Hakim tidak ditemukan." << endl;
+            }
+        } else if (pilih == 4) {
+            string id;
+            cout << "Masukkan ID Hakim yang akan dihapus: ";
+            cin >> id;
+            adrHakim target = findHakim(LH, id);
+            if (target == nullptr) {
+                cout << "Hakim tidak ditemukan." << endl;
+            } else {
+                adrHakim deleted = nullptr;
+                if (target == LH.first) {
+                    deleteFirstHakim(LH, deleted);
+                } else if (target == LH.last) {
+                    deleteLastHakim(LH, deleted);
+                } else {
+                    adrHakim prec = LH.first;
+                    while (prec != nullptr && prec->next != target) {
+                        prec = prec->next;
+                    }
+                    if (prec != nullptr) {
+                        deleteAfterHakim(LH, prec, deleted);
+                    }
+                }
+                dealokasiHakim(deleted);
+                cout << "Hakim beserta relasi perkaranya berhasil dihapus." << endl;
+            }
+        } else if (pilih != 0) {
+            cout << "Pilihan tidak valid." << endl;
+        }
     }
 }
 
-void menuFiturUmum(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur umum ditampilkan dan pilihan pengguna diproses */
-{
-    system("cls");
-    int pilih;
-    cout<< "================================================"<< endl;
-    cout<< "||      Sistem Informasi Akademik (SIAKAD)    ||"<< endl;
-    cout<< "||                  Fitur Umum                ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 1. Mahasiswa                               ||"<< endl;
-    cout<< "|| 2. Matakuliah                              ||"<< endl;
-    cout<< "|| 3. Kartu Rencana Studi                     ||"<< endl;
-    cout<< "|| 4. Nilai                                   ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 0. Kembali                                 ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "Pilih : "; cin>>pilih;
-    switch(pilih) {
-        case 1:
-            // tambahkan codemu disini
+void menuTerdakwa(ListTerdakwa &LT, ListHakim LH) {
+    int pilih = -1;
+    while (pilih != 0) {
+        cout << "\n--- MENU TERDAKWA (CHILD - SLL) ---" << endl;
+        cout << "1. Tambah Terdakwa" << endl;
+        cout << "2. Tampilkan Semua Terdakwa" << endl;
+        cout << "3. Cari Terdakwa (by ID)" << endl;
+        cout << "4. Hapus Terdakwa (by ID)" << endl;
+        cout << "0. Kembali" << endl;
+        cout << "Pilih: ";
+        cin >> pilih;
 
-
-
-            // =================================
-            menuFiturUmumMahasiswa(LM,LMK,T);
-            break;
-        case 2:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMatakuliah(LM,LMK,T);
-            break;
-        case 3:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumKRS(LM,LMK,T);
-            break;
-        case 4:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumNilai(LM,LMK,T);
-            break;
-        case 0:
-            menu(LM,LMK,T);
-            break;
-      default:
-        menuFiturUmum(LM,LMK,T);
+        if (pilih == 1) {
+            cout << "(Gunakan tanda _ sebagai pengganti spasi)" << endl;
+            infotypeTerdakwa x = inputDataTerdakwa();
+            if (findTerdakwa(LT, x.id_terdakwa) != nullptr) {
+                cout << "Gagal: ID Terdakwa sudah terdaftar." << endl;
+            } else {
+                insertLastTerdakwa(LT, alokasiTerdakwa(x));
+                cout << "Data terdakwa berhasil ditambahkan." << endl;
+            }
+        } else if (pilih == 2) {
+            printInfoTerdakwa(LT);
+        } else if (pilih == 3) {
+            string id;
+            cout << "Masukkan ID Terdakwa: ";
+            cin >> id;
+            adrTerdakwa T = findTerdakwa(LT, id);
+            if (T != nullptr) {
+                cout << "Ditemukan: [" << T->info.id_terdakwa << "] " << T->info.nama
+                     << " | Alamat: " << T->info.alamat << endl;
+            } else {
+                cout << "Terdakwa tidak ditemukan." << endl;
+            }
+        } else if (pilih == 4) {
+            string id;
+            cout << "Masukkan ID Terdakwa yang akan dihapus: ";
+            cin >> id;
+            adrTerdakwa target = findTerdakwa(LT, id);
+            if (target == nullptr) {
+                cout << "Terdakwa tidak ditemukan." << endl;
+            } else if (isTerdakwaReferenced(LH, target)) {
+                cout << "Gagal: Terdakwa masih terhubung pada data perkara." << endl;
+            } else {
+                adrTerdakwa deleted = nullptr;
+                if (target == LT.first) {
+                    deleteFirstTerdakwa(LT, deleted);
+                } else if (target == LT.last) {
+                    deleteLastTerdakwa(LT, deleted);
+                } else {
+                    adrTerdakwa prec = LT.first;
+                    while (prec != nullptr && prec->next != target) {
+                        prec = prec->next;
+                    }
+                    if (prec != nullptr) {
+                        deleteAfterTerdakwa(LT, prec, deleted);
+                    }
+                }
+                dealokasiTerdakwa(deleted);
+                cout << "Data terdakwa berhasil dihapus." << endl;
+            }
+        } else if (pilih != 0) {
+            cout << "Pilihan tidak valid." << endl;
+        }
     }
 }
 
-void menuFiturUmumKRS(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu KRS ditampilkan dan pilihan pengguna diproses */
-{
-    system("cls");
-    int pilih;
-    cout<< "================================================"<< endl;
-    cout<< "||      Sistem Informasi Akademik (SIAKAD)    ||"<< endl;
-    cout<< "||        Fitur Umum Kartu Rencana Studi      ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 1. Tambah Kartu Rencana Studi (first)      ||"<< endl;
-    cout<< "|| 2. Tambah Kartu Rencana Studi (after)      ||"<< endl;
-    cout<< "|| 3. Tambah Kartu Rencana Studi (last)       ||"<< endl;
-    cout<< "|| 4. Hapus Kartu Rencana Studi (first)       ||"<< endl;
-    cout<< "|| 5. Hapus Kartu Rencana Studi (after)       ||"<< endl;
-    cout<< "|| 6. Hapus Kartu Rencana Studi (last)        ||"<< endl;
-    cout<< "|| 7. Cari Kartu Rencana Studi (NIM)          ||"<< endl;
-    cout<< "|| 8. Tampilkan Seluruh Kartu Rencana Studi   ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 0. Kembali                                 ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "Pilih : "; cin>>pilih;
-    switch(pilih) {
-        case 1:
-            // tambahkan codemu disini
+void menuPerkara(ListHakim &LH, ListTerdakwa LT) {
+    int pilih = -1;
+    while (pilih != 0) {
+        cout << "\n--- MENU PENANGANAN PERKARA (RELASI - DLL) ---" << endl;
+        cout << "1. Tambah Perkara (Hubungkan Hakim & Terdakwa)" << endl;
+        cout << "2. Tampilkan Semua Perkara per Hakim" << endl;
+        cout << "3. Cari Perkara pada Hakim" << endl;
+        cout << "4. Hapus Perkara pada Hakim" << endl;
+        cout << "0. Kembali" << endl;
+        cout << "Pilih: ";
+        cin >> pilih;
 
+        if (pilih == 1) {
+            string idHakim, idTerdakwa;
+            cout << "ID Hakim    : ";
+            cin >> idHakim;
+            cout << "ID Terdakwa : ";
+            cin >> idTerdakwa;
 
+            adrHakim H = findHakim(LH, idHakim);
+            adrTerdakwa T = findTerdakwa(LT, idTerdakwa);
 
-            // =================================
-            menuFiturUmumKRS(LM,LMK,T);
-            break;
-        case 2:
-            // tambahkan codemu disini
+            if (H == nullptr) {
+                cout << "Gagal: Hakim tidak ditemukan." << endl;
+            } else if (T == nullptr) {
+                cout << "Gagal: Terdakwa tidak ditemukan." << endl;
+            } else {
+                cout << "(Gunakan tanda _ sebagai pengganti spasi)" << endl;
+                infotypePerkara x = inputDataPerkara();
+                if (findPerkara(H->listPerkara, x.nomor_perkara) != nullptr) {
+                    cout << "Gagal: Nomor perkara sudah ada pada hakim ini." << endl;
+                } else {
+                    insertLastPerkara(H->listPerkara, alokasiPerkara(x, T));
+                    cout << "Relasi penanganan perkara berhasil ditambahkan." << endl;
+                }
+            }
+        } else if (pilih == 2) {
+            if (isEmptyHakim(LH)) {
+                cout << "Daftar hakim kosong." << endl;
+            } else {
+                adrHakim H = LH.first;
+                while (H != nullptr) {
+                    cout << "Hakim: " << H->info.nama << " [" << H->info.id_hakim << "]" << endl;
+                    printInfoPerkara(H->listPerkara);
+                    H = H->next;
+                }
+            }
+        } else if (pilih == 3) {
+            string idHakim, noPerkara;
+            cout << "ID Hakim      : ";
+            cin >> idHakim;
+            cout << "Nomor Perkara : ";
+            cin >> noPerkara;
 
+            adrHakim H = findHakim(LH, idHakim);
+            if (H == nullptr) {
+                cout << "Hakim tidak ditemukan." << endl;
+            } else {
+                adrPerkara R = findPerkara(H->listPerkara, noPerkara);
+                if (R != nullptr) {
+                    cout << "Ditemukan: " << R->info.nomor_perkara
+                         << " | Status: " << R->info.status_perkara
+                         << " | Biaya: Rp" << R->info.biaya_perkara << endl;
+                } else {
+                    cout << "Perkara tidak ditemukan pada hakim tersebut." << endl;
+                }
+            }
+        } else if (pilih == 4) {
+            string idHakim, noPerkara;
+            cout << "ID Hakim      : ";
+            cin >> idHakim;
+            cout << "Nomor Perkara : ";
+            cin >> noPerkara;
 
-
-            // =================================
-            menuFiturUmumKRS(LM,LMK,T);
-            break;
-        case 3:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumKRS(LM,LMK,T);
-            break;
-        case 4:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumKRS(LM,LMK,T);
-            break;
-        case 5:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumKRS(LM,LMK,T);
-            break;
-        case 6:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumKRS(LM,LMK,T);
-            break;
-        case 7:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumKRS(LM,LMK,T);
-            break;
-        case 8:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumKRS(LM,LMK,T);
-            break;
-        case 0:
-            menuFiturUmum(LM,LMK,T);
-            break;
-      default:
-        menuFiturUmumKRS(LM,LMK,T);
+            adrHakim H = findHakim(LH, idHakim);
+            if (H == nullptr) {
+                cout << "Hakim tidak ditemukan." << endl;
+            } else {
+                adrPerkara target = findPerkara(H->listPerkara, noPerkara);
+                if (target == nullptr) {
+                    cout << "Perkara tidak ditemukan." << endl;
+                } else {
+                    adrPerkara deleted = nullptr;
+                    if (target == H->listPerkara.first) {
+                        deleteFirstPerkara(H->listPerkara, deleted);
+                    } else if (target == H->listPerkara.last) {
+                        deleteLastPerkara(H->listPerkara, deleted);
+                    } else {
+                        deleteAfterPerkara(H->listPerkara, target->prev, deleted);
+                    }
+                    dealokasiPerkara(deleted);
+                    cout << "Data perkara berhasil dihapus." << endl;
+                }
+            }
+        } else if (pilih != 0) {
+            cout << "Pilihan tidak valid." << endl;
+        }
     }
 }
 
-void menuFiturUmumMahasiswa(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu mahasiswa ditampilkan dan pilihan pengguna diproses */
-{
-    system("cls");
-    int pilih;
-    cout<< "================================================"<< endl;
-    cout<< "||      Sistem Informasi Akademik (SIAKAD)    ||"<< endl;
-    cout<< "||        Fitur Umum Mahasiswa                ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 1. Tambah Mahasiswa (first)                ||"<< endl;
-    cout<< "|| 2. Tambah Mahasiswa (after)                ||"<< endl;
-    cout<< "|| 3. Tambah Mahasiswa (last)                 ||"<< endl;
-    cout<< "|| 4. Hapus Mahasiswa (first)                 ||"<< endl;
-    cout<< "|| 5. Hapus Mahasiswa (after)                 ||"<< endl;
-    cout<< "|| 6. Hapus Mahasiswa (last)                  ||"<< endl;
-    cout<< "|| 7. Cari Mahasiswa (NIM)                    ||"<< endl;
-    cout<< "|| 8. Tampilkan Seluruh data Mahasiswa        ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 0. Kembali                                 ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "Pilih : "; cin>>pilih;
-    switch(pilih) {
-        case 1:
-            // tambahkan codemu disini
+void menuPutusan(BST &T) {
+    int pilih = -1;
+    while (pilih != 0) {
+        cout << "\n--- MENU PUTUSAN PERSIDANGAN (BST) ---" << endl;
+        cout << "1. Tambah Putusan" << endl;
+        cout << "2. Tampilkan In-Order" << endl;
+        cout << "3. Tampilkan Pre-Order" << endl;
+        cout << "4. Tampilkan Post-Order" << endl;
+        cout << "5. Cari Putusan (by Nomor Putusan)" << endl;
+        cout << "6. Hapus Putusan (by Nomor Putusan)" << endl;
+        cout << "7. Statistik BST (Min, Max, Height, Count)" << endl;
+        cout << "0. Kembali" << endl;
+        cout << "Pilih: ";
+        cin >> pilih;
 
-
-
-            // =================================
-            menuFiturUmumMahasiswa(LM,LMK,T);
-            break;
-        case 2:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMahasiswa(LM,LMK,T);
-            break;
-        case 3:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMahasiswa(LM,LMK,T);
-            break;
-        case 4:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMahasiswa(LM,LMK,T);
-            break;
-        case 5:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMahasiswa(LM,LMK,T);
-            break;
-        case 6:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMahasiswa(LM,LMK,T);
-            break;
-        case 7:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMahasiswa(LM,LMK,T);
-            break;
-        case 8:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMahasiswa(LM,LMK,T);
-            break;
-        case 0:
-            menuFiturUmum(LM,LMK,T);
-            break;
-      default:
-        menuFiturUmumMahasiswa(LM,LMK,T);
+        if (pilih == 1) {
+            cout << "(Gunakan tanda _ sebagai pengganti spasi)" << endl;
+            infotypePutusan x = inputDataPutusan();
+            if (findPutusan(T, x.nomor_putusan) != nullptr) {
+                cout << "Gagal: Nomor putusan sudah ada." << endl;
+            } else {
+                insertPutusan(T, alokasiPutusan(x));
+                cout << "Data putusan berhasil ditambahkan ke BST." << endl;
+            }
+        } else if (pilih == 2) {
+            if (isEmptyBST(T)) {
+                cout << "BST kosong." << endl;
+            } else {
+                printInOrder(T.root);
+            }
+        } else if (pilih == 3) {
+            if (isEmptyBST(T)) {
+                cout << "BST kosong." << endl;
+            } else {
+                printPreOrder(T.root);
+            }
+        } else if (pilih == 4) {
+            if (isEmptyBST(T)) {
+                cout << "BST kosong." << endl;
+            } else {
+                printPostOrder(T.root);
+            }
+        } else if (pilih == 5) {
+            string no;
+            cout << "Masukkan Nomor Putusan: ";
+            cin >> no;
+            adrPutusan P = findPutusan(T, no);
+            if (P != nullptr) {
+                cout << "Ditemukan: [" << P->info.nomor_putusan << "] Perkara: " << P->info.nomor_perkara
+                     << " | Keputusan: " << P->info.hasil_keputusan
+                     << " (" << P->info.jenis_hukuman << ")"
+                     << " | Banding: " << P->info.status_banding << endl;
+            } else {
+                cout << "Putusan tidak ditemukan." << endl;
+            }
+        } else if (pilih == 6) {
+            string no;
+            cout << "Masukkan Nomor Putusan yang akan dihapus: ";
+            cin >> no;
+            if (findPutusan(T, no) == nullptr) {
+                cout << "Putusan tidak ditemukan." << endl;
+            } else {
+                deletePutusanByNomor(T, no);
+                cout << "Putusan berhasil dihapus dari BST." << endl;
+            }
+        } else if (pilih == 7) {
+            adrPutusan minNode = findMinPutusan(T);
+            adrPutusan maxNode = findMaxPutusan(T);
+            if (minNode != nullptr) {
+                cout << "Nomor Putusan Terkecil : " << minNode->info.nomor_putusan << endl;
+            } else {
+                cout << "Nomor Putusan Terkecil : (kosong)" << endl;
+            }
+            if (maxNode != nullptr) {
+                cout << "Nomor Putusan Terbesar : " << maxNode->info.nomor_putusan << endl;
+            } else {
+                cout << "Nomor Putusan Terbesar : (kosong)" << endl;
+            }
+            cout << "Tinggi BST             : " << heightBST(T.root) << endl;
+            cout << "Jumlah Node BST        : " << countNodesBST(T.root) << endl;
+        } else if (pilih != 0) {
+            cout << "Pilihan tidak valid." << endl;
+        }
     }
 }
 
-void menuFiturUmumMatakuliah(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu mata kuliah ditampilkan dan pilihan pengguna diproses */
-{
-    system("cls");
-    int pilih;
-    cout<< "================================================"<< endl;
-    cout<< "||      Sistem Informasi Akademik (SIAKAD)    ||"<< endl;
-    cout<< "||        Fitur Umum Matakuliah               ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 1. Tambah Matakuliah (first)               ||"<< endl;
-    cout<< "|| 2. Tambah Matakuliah (after)               ||"<< endl;
-    cout<< "|| 3. Tambah Matakuliah (last)                ||"<< endl;
-    cout<< "|| 4. Hapus Matakuliah (first)                ||"<< endl;
-    cout<< "|| 5. Hapus Matakuliah (after)                ||"<< endl;
-    cout<< "|| 6. Hapus Matakuliah (last)                 ||"<< endl;
-    cout<< "|| 7. Cari Matakuliah (Kode MK)               ||"<< endl;
-    cout<< "|| 8. Tampilkan Seluruh data Matakuliah       ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 0. Kembali                                 ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "Pilih : "; cin>>pilih;
-    switch(pilih) {
-        case 1:
-            // tambahkan codemu disini
+void menu(ListHakim &LH, ListTerdakwa &LT, BST &T) {
+    int pilih = -1;
+    while (pilih != 0) {
+        cout << "\n=============================================" << endl;
+        cout << "        SISTEM PENGADILAN - ADIL.IN          " << endl;
+        cout << "=============================================" << endl;
+        cout << "1. Kelola Data Hakim (Parent - SLL)" << endl;
+        cout << "2. Kelola Data Terdakwa (Child - SLL)" << endl;
+        cout << "3. Kelola Penanganan Perkara (Relasi - DLL)" << endl;
+        cout << "4. Kelola Putusan Persidangan (BST)" << endl;
+        cout << "5. Tampilkan Semua Data (Cek Output Dummy)" << endl;
+        cout << "0. Keluar" << endl;
+        cout << "=============================================" << endl;
+        cout << "Pilih menu: ";
+        cin >> pilih;
 
-
-
-            // =================================
-            menuFiturUmumMatakuliah(LM,LMK,T);
-            break;
-        case 2:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMatakuliah(LM,LMK,T);
-            break;
-        case 3:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMatakuliah(LM,LMK,T);
-            break;
-        case 4:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMatakuliah(LM,LMK,T);
-            break;
-        case 5:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMatakuliah(LM,LMK,T);
-            break;
-        case 6:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMatakuliah(LM,LMK,T);
-            break;
-        case 7:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMatakuliah(LM,LMK,T);
-            break;
-        case 8:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMatakuliah(LM,LMK,T);
-            break;
-        case 0:
-            menuFiturUmum(LM,LMK,T);
-            break;
-      default:
-        menuFiturUmumMatakuliah(LM,LMK,T);
-    }
-}
-
-void menuFiturUmumNilai(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu nilai ditampilkan dan pilihan pengguna diproses */
-{
-    system("cls");
-    int pilih;
-    cout<< "================================================"<< endl;
-    cout<< "||      Sistem Informasi Akademik (SIAKAD)    ||"<< endl;
-    cout<< "||        Fitur Umum Nilai (BST)              ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 1. Tambah Nilai                            ||"<< endl;
-    cout<< "|| 2. Hapus Nilai                             ||"<< endl;
-    cout<< "|| 3. Cari Nilai (NIM + Kode MK)              ||"<< endl;
-    cout<< "|| 4. Tampilkan Secara Traversal (in-order)   ||"<< endl;
-    cout<< "|| 5. Tampilkan Secara Traversal (pre-order)  ||"<< endl;
-    cout<< "|| 6. Tampilkan Secara Traversal (post-order) ||"<< endl;
-    cout<< "|| 7. Tampilkan grade minimum, grade maksimum ||"<< endl;
-    cout<< "||    tinggi pohon, dan jumlah node           ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 0. Kembali                                 ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "Pilih : "; cin>>pilih;
-    switch(pilih) {
-        case 1:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumNilai(LM,LMK,T);
-            break;
-        case 2:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumNilai(LM,LMK,T);
-            break;
-        case 3:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumNilai(LM,LMK,T);
-            break;
-        case 4:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumNilai(LM,LMK,T);
-            break;
-        case 5:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumNilai(LM,LMK,T);
-            break;
-        case 6:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumNilai(LM,LMK,T);
-            break;
-        case 7:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumNilai(LM,LMK,T);
-            break;
-        case 0:
-            menuFiturUmum(LM,LMK,T);
-            break;
-      default:
-        menuFiturUmumNilai(LM,LMK,T);
-    }
-}
-
-void menuFiturKhusus(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur khusus ditampilkan dan pilihan pengguna diproses */
-{
-    system("cls");
-    int pilih;
-    cout<< "================================================"<< endl;
-    cout<< "||      Sistem Informasi Akademik (SIAKAD)    ||"<< endl;
-    cout<< "||                 Fitur Khusus               ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 1. Melakukan pengisian nilai mahasiswa     ||"<< endl;
-    cout<< "||    dengan memilih mahasiswa dan matakuliah ||"<< endl;
-    cout<< "||    tersedia.                               ||"<< endl;
-    cout<< "|| 2. Menyimpan nilai mahasiswa ke BST        ||"<< endl;
-    cout<< "||    berdasarkan nomor resi (unik dan acak)  ||"<< endl;
-    cout<< "|| 3. Menampilkan Kartu Hasil Studi (KHS)     ||"<< endl;
-    cout<< "||    mahasiswa berdasarkan semester tertentu ||"<< endl;
-    cout<< "||    dengan menampilkan daftar mata kuliah   ||"<< endl;
-    cout<< "||    beserta nilai yang diperoleh.           ||"<< endl;
-    cout<< "|| 4. Menghitung Indeks Prestasi Semester(IPS)||"<< endl;
-    cout<< "||    mahasiswa berdasarkan nilai mata kuliah ||"<< endl;
-    cout<< "||    dan jumlah SKS yang diambil pada        ||"<< endl;
-    cout<< "||    semester tersebut.                      ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 0. Kembali                                 ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "Pilih : "; cin>>pilih;
-    switch(pilih) {
-        case 1:
-            // tambahkan codemu disini
-
-            break;
-        case 2:
-            // tambahkan codemu disini
-
-            break;
-        case 3:
-            // tambahkan codemu disini
-
-            break;
-        case 4:
-            // tambahkan codemu disini
-
-            break;
-        case 0:
-            menu(LM,LMK,T);
-            break;
-      default:
-        menuFiturKhusus(LM,LMK,T);
-    }
-}
-
-void menuFiturBonus(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur bonus ditampilkan dan pilihan pengguna diproses */
-{
-    system("cls");
-    int pilih;
-    cout<< "================================================"<< endl;
-    cout<< "||      Sistem Informasi Akademik (SIAKAD)    ||"<< endl;
-    cout<< "||                 Fitur Bonus                ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 1. Menampilkan mahasiswa dengan IPS        ||"<< endl;
-    cout<< "||    tertinggi pada suatu semester.          ||"<< endl;
-    cout<< "|| 2. Menampilkan mata kuliah dengan          ||"<< endl;
-    cout<< "||    jumlah mahasiswa terbanyak.             ||"<< endl;
-    cout<< "|| 3. Menampilkan transkrip nilai `           ||"<< endl;
-    cout<< "||    mahasiswa dari seluruh semester.        ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 0. Kembali                                 ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "Pilih : "; cin>>pilih;
-    switch(pilih) {
-        case 1:
-            // tambahkan codemu disini
-
-            break;
-        case 2:
-            // tambahkan codemu disini
-
-            break;
-        case 3:
-            // tambahkan codemu disini
-
-            break;
-        case 0:
-            menu(LM,LMK,T);
-            break;
-      default:
-        menuFiturBonus(LM,LMK,T);
+        if (pilih == 1) {
+            menuHakim(LH);
+        } else if (pilih == 2) {
+            menuTerdakwa(LT, LH);
+        } else if (pilih == 3) {
+            menuPerkara(LH, LT);
+        } else if (pilih == 4) {
+            menuPutusan(T);
+        } else if (pilih == 5) {
+            tampilkanSemuaData(LH, LT, T);
+        } else if (pilih == 0) {
+            cout << "Program selesai. Terima kasih!" << endl;
+        } else {
+            cout << "Pilihan tidak valid." << endl;
+        }
     }
 }

@@ -37,45 +37,45 @@ void dealokasiHakim(adrHakim &P) {
 
 adrHakim findHakim(ListHakim LH, string id_hakim) {
     adrHakim P = LH.first;
-    while (P != nullptr) {
-        if (P->info.id_hakim == id_hakim) {
-            return P;
-        }
+    while (P != nullptr && P->info.id_hakim != id_hakim) {
         P = P->next;
     }
-    return nullptr;
+    return P;
 }
 
 void insertFirstHakim(ListHakim &LH, adrHakim P) {
-    if (P == nullptr) return;
-    if (isEmptyHakim(LH)) {
-        P->next = nullptr;
-        LH.first = P;
-        LH.last = P;
-    } else {
-        P->next = LH.first;
-        LH.first = P;
+    if (P != nullptr) {
+        if (isEmptyHakim(LH)) {
+            P->next = nullptr;
+            LH.first = P;
+            LH.last = P;
+        } else {
+            P->next = LH.first;
+            LH.first = P;
+        }
     }
 }
 
 void insertAfterHakim(ListHakim &LH, adrHakim Prec, adrHakim P) {
-    if (P == nullptr || Prec == nullptr) return;
-    P->next = Prec->next;
-    Prec->next = P;
-    if (Prec == LH.last) {
-        LH.last = P;
+    if (!isEmptyHakim(LH) && P != nullptr && Prec != nullptr) {
+        P->next = Prec->next;
+        Prec->next = P;
+        if (Prec == LH.last) {
+            LH.last = P;
+        }
     }
 }
 
 void insertLastHakim(ListHakim &LH, adrHakim P) {
-    if (P == nullptr) return;
-    P->next = nullptr;
-    if (isEmptyHakim(LH)) {
-        LH.first = P;
-        LH.last = P;
-    } else {
-        LH.last->next = P;
-        LH.last = P;
+    if (P != nullptr) {
+        P->next = nullptr;
+        if (isEmptyHakim(LH)) {
+            LH.first = P;
+            LH.last = P;
+        } else {
+            LH.last->next = P;
+            LH.last = P;
+        }
     }
 }
 
@@ -84,10 +84,10 @@ infotypeHakim inputDataHakim() {
     cout << "ID Hakim   : ";
     cin >> x.id_hakim;
     cout << "Nama Hakim : ";
-    getline(cin >> ws, x.nama);
+    cin >> x.nama;
     cout << "Jabatan    : ";
-    getline(cin >> ws, x.jabatan);
+    cin >> x.jabatan;
     cout << "Pengadilan : ";
-    getline(cin >> ws, x.pengadilan);
+    cin >> x.pengadilan;
     return x;
 }

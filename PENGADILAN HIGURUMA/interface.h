@@ -1,39 +1,33 @@
 #ifndef INTERFACE_H_INCLUDED
 #define INTERFACE_H_INCLUDED
-#include "MLL-01/header/krs.h"
-#include "MLL-01/header/mahasiswa.h"
-#include "BST/header/nilaiBST.h"
 
-void menu(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu utama ditampilkan dan pilihan pengguna diproses */
+#include "MLL-01/header/hakim.h"
+#include "MLL-01/header/perkara.h"
+#include "MLL-01/header/terdakwa.h"
+#include "BST/header/keputusanBST.h"
 
-void menuFiturUmum(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur umum ditampilkan dan pilihan pengguna diproses */
+void menu(ListHakim &LH, ListTerdakwa &LT, BST &T);
+/* I.S. LH, LT, dan T terdefinisi
+   F.S. menampilkan menu utama dan menjalankan pilihan pengguna hingga keluar */
 
-void menuFiturUmumKRS(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu KRS ditampilkan dan pilihan pengguna diproses */
+void menuHakim(ListHakim &LH);
+/* I.S. LH terdefinisi
+   F.S. menjalankan operasi fungsional umum pada list Hakim (Parent - SLL) */
 
-void menuFiturUmumMahasiswa(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu mahasiswa ditampilkan dan pilihan pengguna diproses */
+void menuTerdakwa(ListTerdakwa &LT, ListHakim LH);
+/* I.S. LT dan LH terdefinisi
+   F.S. menjalankan operasi fungsional umum pada list Terdakwa (Child - SLL) */
 
-void menuFiturUmumMatakuliah(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu mata kuliah ditampilkan dan pilihan pengguna diproses */
+void menuPerkara(ListHakim &LH, ListTerdakwa LT);
+/* I.S. LH dan LT terdefinisi
+   F.S. menjalankan operasi fungsional umum pada list Perkara (Relasi - DLL) */
 
-void menuFiturUmumNilai(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu nilai ditampilkan dan pilihan pengguna diproses */
+void menuPutusan(BST &T);
+/* I.S. T terdefinisi
+   F.S. menjalankan operasi fungsional umum pada BST Putusan Persidangan */
 
-void menuFiturKhusus(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur khusus ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturBonus(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur bonus ditampilkan dan pilihan pengguna diproses */
+void tampilkanSemuaData(ListHakim LH, ListTerdakwa LT, BST T);
+/* I.S. LH, LT, dan T terdefinisi
+   F.S. menampilkan ringkasan seluruh data Hakim, Terdakwa, Perkara, dan Putusan BST */
 
 #endif // INTERFACE_H_INCLUDED

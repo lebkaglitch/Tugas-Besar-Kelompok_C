@@ -8,9 +8,9 @@ int main()
 /* I.S. program mulai dijalankan
    F.S. data dummy dimuat dan menu utama dijalankan */
 {
-    ListHakim LH = {};
-    ListTerdakwa LT = {};
-    BST T = {};
+    ListHakim LH;
+    ListTerdakwa LT;
+    BST T;
 
     createListHakim(LH);
     createListTerdakwa(LT);

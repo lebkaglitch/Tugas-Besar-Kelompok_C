@@ -1,4 +1,4 @@
-#ifndef PERKARA_H_INCLUDED        //Di kerjakan oleh Agung Kaleb Sasau_103012500211
+#ifndef PERKARA_H_INCLUDED
 #define PERKARA_H_INCLUDED
 
 #include "terdakwa.h"
@@ -12,7 +12,7 @@ struct Perkara {
     string tanggal_sidang;
     string peran_hakim;
     string status_perkara;
-    long long biaya_perkara;
+    int biaya_perkara;
 };
 
 typedef Perkara infotypePerkara;          // variabel alias untuk info

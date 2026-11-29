@@ -2,7 +2,9 @@
 
 // Fungsi bantu rekursif untuk menghapus node BST
 adrPutusan deleteNodeRekursif(adrPutusan root, string nomor_putusan, adrPutusan &deletedNode) {
-    if (root == nullptr) return nullptr;
+    if (root == nullptr) {
+        return nullptr;
+    }
 
     if (nomor_putusan < root->info.nomor_putusan) {
         root->left = deleteNodeRekursif(root->left, nomor_putusan, deletedNode);
@@ -33,15 +35,16 @@ adrPutusan deleteNodeRekursif(adrPutusan root, string nomor_putusan, adrPutusan 
 }
 
 void deleteNodePutusan(BST &T, adrPutusan &P) {
-    if (isEmptyBST(T) || P == nullptr) return;
-    string targetNomor = P->info.nomor_putusan;
-    adrPutusan deletedNode = nullptr;
-    T.root = deleteNodeRekursif(T.root, targetNomor, deletedNode);
-    if (deletedNode != nullptr) {
-        bool isTargetFreed = (P == deletedNode);
-        dealokasiPutusan(deletedNode);
-        if (isTargetFreed) {
-            P = nullptr;
+    if (!isEmptyBST(T) && P != nullptr) {
+        string targetNomor = P->info.nomor_putusan;
+        adrPutusan deletedNode = nullptr;
+        T.root = deleteNodeRekursif(T.root, targetNomor, deletedNode);
+        if (deletedNode != nullptr) {
+            bool isTargetFreed = (P == deletedNode);
+            dealokasiPutusan(deletedNode);
+            if (isTargetFreed) {
+                P = nullptr;
+            }
         }
     }
 }
@@ -86,7 +89,9 @@ void printPostOrder(adrPutusan root) {
 }
 
 adrPutusan findMinPutusan(BST T) {
-    if (isEmptyBST(T)) return nullptr;
+    if (isEmptyBST(T)) {
+        return nullptr;
+    }
     adrPutusan curr = T.root;
     while (curr->left != nullptr) {
         curr = curr->left;
@@ -95,7 +100,9 @@ adrPutusan findMinPutusan(BST T) {
 }
 
 adrPutusan findMaxPutusan(BST T) {
-    if (isEmptyBST(T)) return nullptr;
+    if (isEmptyBST(T)) {
+        return nullptr;
+    }
     adrPutusan curr = T.root;
     while (curr->right != nullptr) {
         curr = curr->right;
@@ -104,13 +111,21 @@ adrPutusan findMaxPutusan(BST T) {
 }
 
 int heightBST(adrPutusan root) {
-    if (root == nullptr) return 0;
+    if (root == nullptr) {
+        return 0;
+    }
     int leftHeight = heightBST(root->left);
     int rightHeight = heightBST(root->right);
-    return (leftHeight > rightHeight ? leftHeight : rightHeight) + 1;
+    if (leftHeight > rightHeight) {
+        return leftHeight + 1;
+    } else {
+        return rightHeight + 1;
+    }
 }
 
 int countNodesBST(adrPutusan root) {
-    if (root == nullptr) return 0;
+    if (root == nullptr) {
+        return 0;
+    }
     return 1 + countNodesBST(root->left) + countNodesBST(root->right);
 }

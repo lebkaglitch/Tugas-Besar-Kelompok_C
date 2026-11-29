@@ -25,43 +25,45 @@ void dealokasiTerdakwa(adrTerdakwa &P) {
 
 adrTerdakwa findTerdakwa(ListTerdakwa LT, string id_terdakwa) {
     adrTerdakwa P = LT.first;
-    while (P != nullptr) {
-        if (P->info.id_terdakwa == id_terdakwa) {
-            return P;
-        }
+    while (P != nullptr && P->info.id_terdakwa != id_terdakwa) {
         P = P->next;
     }
-    return nullptr;
+    return P;
 }
 
 void insertFirstTerdakwa(ListTerdakwa &LT, adrTerdakwa P) {
-    if (P == nullptr) return;
-    if (isEmptyTerdakwa(LT)) {
-        LT.first = P;
-        LT.last = P;
-    } else {
-        P->next = LT.first;
-        LT.first = P;
+    if (P != nullptr) {
+        if (isEmptyTerdakwa(LT)) {
+            P->next = nullptr;
+            LT.first = P;
+            LT.last = P;
+        } else {
+            P->next = LT.first;
+            LT.first = P;
+        }
     }
 }
 
 void insertAfterTerdakwa(ListTerdakwa &LT, adrTerdakwa Prec, adrTerdakwa P) {
-    if (P == nullptr || Prec == nullptr) return;
-    P->next = Prec->next;
-    Prec->next = P;
-    if (Prec == LT.last) {
-        LT.last = P;
+    if (!isEmptyTerdakwa(LT) && P != nullptr && Prec != nullptr) {
+        P->next = Prec->next;
+        Prec->next = P;
+        if (Prec == LT.last) {
+            LT.last = P;
+        }
     }
 }
 
 void insertLastTerdakwa(ListTerdakwa &LT, adrTerdakwa P) {
-    if (P == nullptr) return;
-    if (isEmptyTerdakwa(LT)) {
-        LT.first = P;
-        LT.last = P;
-    } else {
-        LT.last->next = P;
-        LT.last = P;
+    if (P != nullptr) {
+        P->next = nullptr;
+        if (isEmptyTerdakwa(LT)) {
+            LT.first = P;
+            LT.last = P;
+        } else {
+            LT.last->next = P;
+            LT.last = P;
+        }
     }
 }
 
@@ -70,8 +72,8 @@ infotypeTerdakwa inputDataTerdakwa() {
     cout << "ID Terdakwa   : ";
     cin >> x.id_terdakwa;
     cout << "Nama Terdakwa : ";
-    getline(cin >> ws, x.nama);
+    cin >> x.nama;
     cout << "Alamat        : ";
-    getline(cin >> ws, x.alamat);
+    cin >> x.alamat;
     return x;
 }
