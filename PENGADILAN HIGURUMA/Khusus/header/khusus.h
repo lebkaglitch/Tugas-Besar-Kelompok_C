@@ -1,29 +1,26 @@
 #ifndef KHUSUS_H_INCLUDED
 #define KHUSUS_H_INCLUDED
-#include "../../MLL-01/header/krs.h"
-#include "../../MLL-01/header/mahasiswa.h"
-#include "../../BST/header/nilaiBST.h"
 
-void khusus1(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. -
-   F.S. Melakukan pengisian nilai mahasiswa dengan memilih mahasiswa dan mata kuliah tersedia.
-*/
+#include "../../MLL-01/header/hakim.h"
+#include "../../MLL-01/header/perkara.h"
+#include "../../MLL-01/header/terdakwa.h"
+#include "../../BST/header/keputusanBST.h"
 
-void khusus2(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. -
-   F.S. Menyimpan nilai mahasiswake BST berdasarkan nomor resi (unik dan acak).
-*/
+void khusus1(ListHakim &LH, ListTerdakwa &LT, BST &T);
+/* I.S. LH, LT, dan T terdefinisi
+   F.S. Mencatat putusan persidangan berdasarkan perkara yang ditangani hakim
+        dan terdakwa serta memperbarui status dan biaya perkara */
 
-void khusus3(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. -
-   F.S. Menampilkan Kartu Hasil Studi (KHS) mahasiswa berdasarkan semester tertentu dengan menampilkan
-        daftar mata kuliah beserta nilai yang diperoleh
-*/
+void khusus2(ListHakim &LH, ListTerdakwa &LT, BST &T);
+/* I.S. LH, LT, dan T terdefinisi
+   F.S. Menyimpan putusan persidangan ke BST berdasarkan nomor putusan (unik dan acak) */
 
-void khusus4(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. -
-   F.S. Menghitung Indeks Prestasi Semester (IPS) mahasiswa berdasarkan nilai mata kuliah dan jumlah SKS yang
-        diambil pada semester tersebut
-*/
+void khusus3(ListHakim &LH, ListTerdakwa &LT, BST &T);
+/* I.S. LH, LT, dan T terdefinisi
+   F.S. Menampilkan informasi setiap hakim beserta rekapitulasi hasil keputusannya */
+
+void khusus4(ListHakim &LH, ListTerdakwa &LT, BST &T);
+/* I.S. LH, LT, dan T terdefinisi
+   F.S. Menampilkan informasi terdakwa dengan jumlah banding terbanyak */
 
 #endif // KHUSUS_H_INCLUDED

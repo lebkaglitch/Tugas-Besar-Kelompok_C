@@ -5,6 +5,8 @@
 #include "MLL-01/header/perkara.h"
 #include "MLL-01/header/terdakwa.h"
 #include "BST/header/keputusanBST.h"
+#include "Khusus/header/khusus.h"
+#include "Bonus/header/bonus.h"
 
 void menu(ListHakim &LH, ListTerdakwa &LT, BST &T);
 /* I.S. LH, LT, dan T terdefinisi
@@ -25,6 +27,14 @@ void menuPerkara(ListHakim &LH, ListTerdakwa LT);
 void menuPutusan(BST &T);
 /* I.S. T terdefinisi
    F.S. menjalankan operasi fungsional umum pada BST Putusan Persidangan */
+
+void menuKhusus(ListHakim &LH, ListTerdakwa &LT, BST &T);
+/* I.S. LH, LT, dan T terdefinisi
+   F.S. menjalankan menu fungsional khusus studi kasus Pengadilan */
+
+void menuBonus(ListHakim &LH, ListTerdakwa &LT, BST &T);
+/* I.S. LH, LT, dan T terdefinisi
+   F.S. menjalankan menu fungsional tambahan (bonus/saran) */
 
 void tampilkanSemuaData(ListHakim LH, ListTerdakwa LT, BST T);
 /* I.S. LH, LT, dan T terdefinisi

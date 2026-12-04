@@ -346,6 +346,55 @@ void menuPutusan(BST &T) {
     }
 }
 
+void menuKhusus(ListHakim &LH, ListTerdakwa &LT, BST &T) {
+    int pilih = -1;
+    while (pilih != 0) {
+        cout << "\n--- MENU FUNGSIONAL KHUSUS (STUDI KASUS) ---" << endl;
+        cout << "1. Catat Putusan & Perbarui Status/Biaya Perkara" << endl;
+        cout << "2. Simpan Putusan ke BST (Nomor Unik & Acak)" << endl;
+        cout << "3. Rekapitulasi Hasil Keputusan Setiap Hakim" << endl;
+        cout << "4. Terdakwa dengan Jumlah Banding Terbanyak" << endl;
+        cout << "0. Kembali" << endl;
+        cout << "Pilih: ";
+        cin >> pilih;
+
+        if (pilih == 1) {
+            khusus1(LH, LT, T);
+        } else if (pilih == 2) {
+            khusus2(LH, LT, T);
+        } else if (pilih == 3) {
+            khusus3(LH, LT, T);
+        } else if (pilih == 4) {
+            khusus4(LH, LT, T);
+        } else if (pilih != 0) {
+            cout << "Pilihan tidak valid." << endl;
+        }
+    }
+}
+
+void menuBonus(ListHakim &LH, ListTerdakwa &LT, BST &T) {
+    int pilih = -1;
+    while (pilih != 0) {
+        cout << "\n--- MENU FUNGSIONAL TAMBAHAN (BONUS) ---" << endl;
+        cout << "1. Informasi Terdakwa & Keputusan yang Dijalani" << endl;
+        cout << "2. Informasi Perkara Berdasarkan Status Persidangan" << endl;
+        cout << "3. Rekapitulasi Putusan Berdasarkan Jenis Keputusan" << endl;
+        cout << "0. Kembali" << endl;
+        cout << "Pilih: ";
+        cin >> pilih;
+
+        if (pilih == 1) {
+            bonus1(LH, LT, T);
+        } else if (pilih == 2) {
+            bonus2(LH, LT, T);
+        } else if (pilih == 3) {
+            bonus3(LH, LT, T);
+        } else if (pilih != 0) {
+            cout << "Pilihan tidak valid." << endl;
+        }
+    }
+}
+
 void menu(ListHakim &LH, ListTerdakwa &LT, BST &T) {
     int pilih = -1;
     while (pilih != 0) {
@@ -356,7 +405,9 @@ void menu(ListHakim &LH, ListTerdakwa &LT, BST &T) {
         cout << "2. Kelola Data Terdakwa (Child - SLL)" << endl;
         cout << "3. Kelola Penanganan Perkara (Relasi - DLL)" << endl;
         cout << "4. Kelola Putusan Persidangan (BST)" << endl;
-        cout << "5. Tampilkan Semua Data (Cek Output Dummy)" << endl;
+        cout << "5. Fungsional Khusus (Studi Kasus)" << endl;
+        cout << "6. Fungsional Tambahan (Bonus)" << endl;
+        cout << "7. Tampilkan Semua Data (Cek Output Dummy)" << endl;
         cout << "0. Keluar" << endl;
         cout << "=============================================" << endl;
         cout << "Pilih menu: ";
@@ -371,6 +422,10 @@ void menu(ListHakim &LH, ListTerdakwa &LT, BST &T) {
         } else if (pilih == 4) {
             menuPutusan(T);
         } else if (pilih == 5) {
+            menuKhusus(LH, LT, T);
+        } else if (pilih == 6) {
+            menuBonus(LH, LT, T);
+        } else if (pilih == 7) {
             tampilkanSemuaData(LH, LT, T);
         } else if (pilih == 0) {
             cout << "Program selesai. Terima kasih!" << endl;
