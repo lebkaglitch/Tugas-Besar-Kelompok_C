@@ -1,4 +1,4 @@
-#include "../header/khusus.h"
+#include "../header/khusus.h" //Di kerjakan oleh Muhammad Panji Adirangga_103012500229
 #include <cstdlib>
 
 string toLowerKhusus(string s) {
