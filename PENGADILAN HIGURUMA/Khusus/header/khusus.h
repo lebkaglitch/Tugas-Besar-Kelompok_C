@@ -1,4 +1,4 @@
-#ifndef KHUSUS_H_INCLUDED
+#ifndef KHUSUS_H_INCLUDED //Di kerjakan oleh Muhammad Panji Adirangga_103012500229
 #define KHUSUS_H_INCLUDED
 
 #include "../../MLL-01/header/hakim.h"
