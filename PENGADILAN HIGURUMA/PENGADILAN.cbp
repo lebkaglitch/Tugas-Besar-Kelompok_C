@@ -2,12 +2,12 @@
 <CodeBlocks_project_file>
 	<FileVersion major="1" minor="6" />
 	<Project>
-		<Option title="SIAKAD" />
+		<Option title="PENGADILAN" />
 		<Option pch_mode="2" />
 		<Option compiler="gcc" />
 		<Build>
 			<Target title="Debug">
-				<Option output="bin/Debug/SIAKAD" prefix_auto="1" extension_auto="1" />
+				<Option output="bin/Debug/PENGADILAN" prefix_auto="1" extension_auto="1" />
 				<Option object_output="obj/Debug/" />
 				<Option type="1" />
 				<Option compiler="gcc" />
@@ -16,7 +16,7 @@
 				</Compiler>
 			</Target>
 			<Target title="Release">
-				<Option output="bin/Release/SIAKAD" prefix_auto="1" extension_auto="1" />
+				<Option output="bin/Release/PENGADILAN" prefix_auto="1" extension_auto="1" />
 				<Option object_output="obj/Release/" />
 				<Option type="1" />
 				<Option compiler="gcc" />
@@ -32,22 +32,22 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
-		<Unit filename="BST/header/nilaiBST.h" />
-		<Unit filename="BST/implementation/nilaiBST_[nim_anggota_1].cpp" />
-		<Unit filename="BST/implementation/nilaiBST_[nim_anggota_2].cpp" />
+		<Unit filename="BST/header/keputusanBST.h" />
+		<Unit filename="BST/implementation/keputusanBST_Kaleb.cpp" />
+		<Unit filename="BST/implementation/keputusanBST_Panji.cpp" />
 		<Unit filename="Bonus/header/bonus.h" />
 		<Unit filename="Bonus/implementation/bonus.cpp" />
 		<Unit filename="Khusus/header/khusus.h" />
 		<Unit filename="Khusus/implementation/khusus.cpp" />
-		<Unit filename="MLL-01/header/krs.h" />
-		<Unit filename="MLL-01/header/mahasiswa.h" />
-		<Unit filename="MLL-01/header/matakuliah.h" />
-		<Unit filename="MLL-01/implementation/krs/krs_[nim_anggota_1].cpp" />
-		<Unit filename="MLL-01/implementation/krs/krs_[nim_anggota_2].cpp" />
-		<Unit filename="MLL-01/implementation/mahasiswa/mahasiswa_[nim_anggota_1].cpp" />
-		<Unit filename="MLL-01/implementation/mahasiswa/mahasiswa_[nim_anggota_2].cpp" />
-		<Unit filename="MLL-01/implementation/matakuliah/matakuliah_[nim_anggota_1].cpp" />
-		<Unit filename="MLL-01/implementation/matakuliah/matakuliah_[nim_anggota_2].cpp" />
+		<Unit filename="MLL-01/header/hakim.h" />
+		<Unit filename="MLL-01/header/perkara.h" />
+		<Unit filename="MLL-01/header/terdakwa.h" />
+		<Unit filename="MLL-01/implementation/hakim (Parent)/hakim_Kaleb.cpp" />
+		<Unit filename="MLL-01/implementation/hakim (Parent)/hakim_Panji.cpp" />
+		<Unit filename="MLL-01/implementation/perkara (Relasi)/perkara_Kaleb.cpp" />
+		<Unit filename="MLL-01/implementation/perkara (Relasi)/perkara_Panji.cpp" />
+		<Unit filename="MLL-01/implementation/terdakwa (Child)/terdakwa_Kaleb.cpp" />
+		<Unit filename="MLL-01/implementation/terdakwa (Child)/terdakwa_Panji.cpp" />
 		<Unit filename="dummy.cpp" />
 		<Unit filename="dummy.h" />
 		<Unit filename="interface.cpp" />
