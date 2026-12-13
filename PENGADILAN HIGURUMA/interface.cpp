@@ -1,7 +1,6 @@
 #include "interface.h"
 #include <cstdlib>
 
-
 void tampilkanSemuaData(ListHakim LH, ListTerdakwa LT, BST T) {
     system("cls");
     cout << "\n================ DAFTAR HAKIM (PARENT - SLL) ================" << endl;
@@ -39,10 +38,15 @@ void menuHakim(ListHakim &LH) {
         cout << "1. Tambah Hakim" << endl;
         cout << "2. Tampilkan Semua Hakim" << endl;
         cout << "3. Cari Hakim (by ID)" << endl;
-        cout << "4. Hapus Hakim (by ID)" << endl;
+        cout << "4. Cari Hakim (by Nama)" << endl;
+        cout << "5. Cari Hakim (by Pengadilan)" << endl;
+        cout << "6. Tampilkan Hakim per Pengadilan" << endl;
+        cout << "7. Tampilkan Hakim per Jabatan" << endl;
+        cout << "8. Hapus Hakim (by ID)" << endl;
         cout << "0. Kembali" << endl;
         cout << "Pilih: ";
         cin >> pilih;
+        system("cls");
 
         if (pilih == 1) {
             cout << "(Gunakan tanda _ sebagai pengganti spasi)" << endl;
@@ -67,6 +71,38 @@ void menuHakim(ListHakim &LH) {
                 cout << "Hakim tidak ditemukan." << endl;
             }
         } else if (pilih == 4) {
+            string nama;
+            cout << "Masukkan Nama Hakim (gunakan _ pengganti spasi): ";
+            cin >> nama;
+            adrHakim H = findHakimByNama(LH, nama);
+            if (H != nullptr) {
+                cout << "Ditemukan: [" << H->info.id_hakim << "] " << H->info.nama
+                     << " | " << H->info.jabatan << " | " << H->info.pengadilan << endl;
+            } else {
+                cout << "Hakim dengan nama " << nama << " tidak ditemukan." << endl;
+            }
+        } else if (pilih == 5) {
+            string pengadilan;
+            cout << "Masukkan Nama Pengadilan (misal: PN_Bandung): ";
+            cin >> pengadilan;
+            adrHakim H = findHakimByPengadilan(LH, pengadilan);
+            if (H != nullptr) {
+                cout << "Hakim pertama ditemukan: [" << H->info.id_hakim << "] " << H->info.nama
+                     << " | " << H->info.jabatan << " | " << H->info.pengadilan << endl;
+            } else {
+                cout << "Tidak ada hakim di pengadilan " << pengadilan << "." << endl;
+            }
+        } else if (pilih == 6) {
+            string pengadilan;
+            cout << "Masukkan Nama Pengadilan (misal: PN_Bandung): ";
+            cin >> pengadilan;
+            printHakimByPengadilan(LH, pengadilan);
+        } else if (pilih == 7) {
+            string jabatan;
+            cout << "Masukkan Jabatan (misal: Hakim_Ketua): ";
+            cin >> jabatan;
+            printHakimByJabatan(LH, jabatan);
+        } else if (pilih == 8) {
             string id;
             cout << "Masukkan ID Hakim yang akan dihapus: ";
             cin >> id;
@@ -104,11 +140,16 @@ void menuTerdakwa(ListTerdakwa &LT, ListHakim LH) {
         cout << "\n--- MENU TERDAKWA (CHILD - SLL) ---" << endl;
         cout << "1. Tambah Terdakwa" << endl;
         cout << "2. Tampilkan Semua Terdakwa" << endl;
-        cout << "3. Cari Terdakwa (by ID)" << endl;
-        cout << "4. Hapus Terdakwa (by ID)" << endl;
+        cout << "3. Tampilkan Detail Terdakwa (by ID)" << endl;
+        cout << "4. Cari Terdakwa (by ID)" << endl;
+        cout << "5. Cari Terdakwa (by Nama)" << endl;
+        cout << "6. Cari Terdakwa (by Alamat)" << endl;
+        cout << "7. Tampilkan Terdakwa per Alamat" << endl;
+        cout << "8. Hapus Terdakwa (by ID)" << endl;
         cout << "0. Kembali" << endl;
         cout << "Pilih: ";
         cin >> pilih;
+        system("cls");
 
         if (pilih == 1) {
             cout << "(Gunakan tanda _ sebagai pengganti spasi)" << endl;
@@ -125,6 +166,11 @@ void menuTerdakwa(ListTerdakwa &LT, ListHakim LH) {
             string id;
             cout << "Masukkan ID Terdakwa: ";
             cin >> id;
+            printTerdakwaById(LT, id);
+        } else if (pilih == 4) {
+            string id;
+            cout << "Masukkan ID Terdakwa: ";
+            cin >> id;
             adrTerdakwa T = findTerdakwa(LT, id);
             if (T != nullptr) {
                 cout << "Ditemukan: [" << T->info.id_terdakwa << "] " << T->info.nama
@@ -132,7 +178,34 @@ void menuTerdakwa(ListTerdakwa &LT, ListHakim LH) {
             } else {
                 cout << "Terdakwa tidak ditemukan." << endl;
             }
-        } else if (pilih == 4) {
+        } else if (pilih == 5) {
+            string nama;
+            cout << "Masukkan Nama Terdakwa (gunakan _ pengganti spasi): ";
+            cin >> nama;
+            adrTerdakwa T = findTerdakwaByNama(LT, nama);
+            if (T != nullptr) {
+                cout << "Ditemukan: [" << T->info.id_terdakwa << "] " << T->info.nama
+                     << " | Alamat: " << T->info.alamat << endl;
+            } else {
+                cout << "Terdakwa dengan nama " << nama << " tidak ditemukan." << endl;
+            }
+        } else if (pilih == 6) {
+            string alamat;
+            cout << "Masukkan Alamat Terdakwa (gunakan _ pengganti spasi): ";
+            cin >> alamat;
+            adrTerdakwa T = findTerdakwaByAlamat(LT, alamat);
+            if (T != nullptr) {
+                cout << "Terdakwa pertama ditemukan: [" << T->info.id_terdakwa << "] " << T->info.nama
+                     << " | Alamat: " << T->info.alamat << endl;
+            } else {
+                cout << "Tidak ada terdakwa dengan alamat " << alamat << "." << endl;
+            }
+        } else if (pilih == 7) {
+            string alamat;
+            cout << "Masukkan Alamat (gunakan _ pengganti spasi): ";
+            cin >> alamat;
+            printTerdakwaByAlamat(LT, alamat);
+        } else if (pilih == 8) {
             string id;
             cout << "Masukkan ID Terdakwa yang akan dihapus: ";
             cin >> id;
@@ -172,11 +245,16 @@ void menuPerkara(ListHakim &LH, ListTerdakwa LT) {
         cout << "\n--- MENU PENANGANAN PERKARA (RELASI - DLL) ---" << endl;
         cout << "1. Tambah Perkara (Hubungkan Hakim & Terdakwa)" << endl;
         cout << "2. Tampilkan Semua Perkara per Hakim" << endl;
-        cout << "3. Cari Perkara pada Hakim" << endl;
-        cout << "4. Hapus Perkara pada Hakim" << endl;
+        cout << "3. Tampilkan Semua Perkara Terbalik (Reverse DLL)" << endl;
+        cout << "4. Tampilkan Perkara per Peran Hakim" << endl;
+        cout << "5. Cari Perkara (by Nomor Perkara pada Hakim)" << endl;
+        cout << "6. Cari Perkara (by ID Terdakwa pada Hakim)" << endl;
+        cout << "7. Cari Perkara (by Status pada Hakim)" << endl;
+        cout << "8. Hapus Perkara pada Hakim" << endl;
         cout << "0. Kembali" << endl;
         cout << "Pilih: ";
         cin >> pilih;
+        system("cls");
 
         if (pilih == 1) {
             string idHakim, idTerdakwa;
@@ -214,6 +292,31 @@ void menuPerkara(ListHakim &LH, ListTerdakwa LT) {
                 }
             }
         } else if (pilih == 3) {
+            if (isEmptyHakim(LH)) {
+                cout << "Daftar hakim kosong." << endl;
+            } else {
+                adrHakim H = LH.first;
+                while (H != nullptr) {
+                    cout << "Hakim (Urutan Terbalik): " << H->info.nama << " [" << H->info.id_hakim << "]" << endl;
+                    printPerkaraReverse(H->listPerkara);
+                    H = H->next;
+                }
+            }
+        } else if (pilih == 4) {
+            if (isEmptyHakim(LH)) {
+                cout << "Daftar hakim kosong." << endl;
+            } else {
+                string peran;
+                cout << "Masukkan Peran Hakim (misal: Hakim_Ketua): ";
+                cin >> peran;
+                adrHakim H = LH.first;
+                while (H != nullptr) {
+                    cout << "Hakim: " << H->info.nama << " [" << H->info.id_hakim << "]" << endl;
+                    printPerkaraByPeran(H->listPerkara, peran);
+                    H = H->next;
+                }
+            }
+        } else if (pilih == 5) {
             string idHakim, noPerkara;
             cout << "ID Hakim      : ";
             cin >> idHakim;
@@ -233,7 +336,47 @@ void menuPerkara(ListHakim &LH, ListTerdakwa LT) {
                     cout << "Perkara tidak ditemukan pada hakim tersebut." << endl;
                 }
             }
-        } else if (pilih == 4) {
+        } else if (pilih == 6) {
+            string idHakim, idTerdakwa;
+            cout << "ID Hakim    : ";
+            cin >> idHakim;
+            cout << "ID Terdakwa : ";
+            cin >> idTerdakwa;
+
+            adrHakim H = findHakim(LH, idHakim);
+            if (H == nullptr) {
+                cout << "Hakim tidak ditemukan." << endl;
+            } else {
+                adrPerkara R = findPerkaraByTerdakwa(H->listPerkara, idTerdakwa);
+                if (R != nullptr) {
+                    cout << "Perkara ditemukan: " << R->info.nomor_perkara
+                         << " | Status: " << R->info.status_perkara
+                         << " | Biaya: Rp" << R->info.biaya_perkara << endl;
+                } else {
+                    cout << "Tidak ada perkara dengan terdakwa " << idTerdakwa << " pada hakim tersebut." << endl;
+                }
+            }
+        } else if (pilih == 7) {
+            string idHakim, status;
+            cout << "ID Hakim       : ";
+            cin >> idHakim;
+            cout << "Status Perkara : ";
+            cin >> status;
+
+            adrHakim H = findHakim(LH, idHakim);
+            if (H == nullptr) {
+                cout << "Hakim tidak ditemukan." << endl;
+            } else {
+                adrPerkara R = findPerkaraByStatus(H->listPerkara, status);
+                if (R != nullptr) {
+                    cout << "Perkara pertama ditemukan: " << R->info.nomor_perkara
+                         << " | Tgl Sidang: " << R->info.tanggal_sidang
+                         << " | Status: " << R->info.status_perkara << endl;
+                } else {
+                    cout << "Tidak ada perkara dengan status " << status << " pada hakim tersebut." << endl;
+                }
+            }
+        } else if (pilih == 8) {
             string idHakim, noPerkara;
             cout << "ID Hakim      : ";
             cin >> idHakim;
@@ -281,6 +424,7 @@ void menuPutusan(BST &T) {
         cout << "0. Kembali" << endl;
         cout << "Pilih: ";
         cin >> pilih;
+        system("cls");
 
         if (pilih == 1) {
             cout << "(Gunakan tanda _ sebagai pengganti spasi)" << endl;
@@ -365,6 +509,7 @@ void menuKhusus(ListHakim &LH, ListTerdakwa &LT, BST &T) {
         cout << "0. Kembali" << endl;
         cout << "Pilih: ";
         cin >> pilih;
+        system("cls");
 
         if (pilih == 1) {
             khusus1(LH, LT, T);
@@ -391,6 +536,7 @@ void menuBonus(ListHakim &LH, ListTerdakwa &LT, BST &T) {
         cout << "0. Kembali" << endl;
         cout << "Pilih: ";
         cin >> pilih;
+        system("cls");
 
         if (pilih == 1) {
             bonus1(LH, LT, T);
@@ -422,6 +568,7 @@ void menu(ListHakim &LH, ListTerdakwa &LT, BST &T) {
         cout << "=============================================" << endl;
         cout << "Pilih menu: ";
         cin >> pilih;
+        system("cls");
 
         if (pilih == 1) {
             menuHakim(LH);

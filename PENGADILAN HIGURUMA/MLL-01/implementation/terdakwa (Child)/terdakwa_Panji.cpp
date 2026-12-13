@@ -59,6 +59,24 @@ void insertLastTerdakwa(ListTerdakwa &LT, adrTerdakwa P) {
     }
 }
 
+adrTerdakwa findTerdakwaByAlamat(ListTerdakwa LT, string alamat) {
+    adrTerdakwa P = LT.first;
+    while (P != nullptr && P->info.alamat != alamat) {
+        P = P->next;
+    }
+    return P;
+}
+
+void printTerdakwaById(ListTerdakwa LT, string id_terdakwa) {
+    adrTerdakwa P = findTerdakwa(LT, id_terdakwa);
+    if (P == nullptr) {
+        cout << "Terdakwa dengan ID " << id_terdakwa << " tidak ditemukan." << endl;
+    } else {
+        cout << "[" << P->info.id_terdakwa << "] " << P->info.nama
+             << " | Alamat: " << P->info.alamat << endl;
+    }
+}
+
 infotypeTerdakwa inputDataTerdakwa() {
     infotypeTerdakwa x;
     cout << "ID Terdakwa   : ";

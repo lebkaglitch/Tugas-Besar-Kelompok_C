@@ -87,4 +87,20 @@ infotypeTerdakwa inputDataTerdakwa();
 /* I.S. ~
    F.S. meminta data terdakwa dari user */
 
+adrTerdakwa findTerdakwaByNama(ListTerdakwa LT, string nama);
+/* I.S. LT terdefinisi
+   F.S. mengembalikan alamat terdakwa pertama yang sesuai nama, atau nullptr jika tidak ditemukan */
+
+adrTerdakwa findTerdakwaByAlamat(ListTerdakwa LT, string alamat);
+/* I.S. LT terdefinisi
+   F.S. mengembalikan alamat terdakwa pertama yang beralamat di lokasi tertentu, atau nullptr */
+
+void printTerdakwaByAlamat(ListTerdakwa LT, string alamat);
+/* I.S. LT terdefinisi
+   F.S. menampilkan seluruh data terdakwa yang beralamat di lokasi tertentu */
+
+void printTerdakwaById(ListTerdakwa LT, string id_terdakwa);
+/* I.S. LT terdefinisi
+   F.S. menampilkan detail satu terdakwa berdasarkan id_terdakwa */
+
 #endif // TERDAKWA_H_INCLUDED

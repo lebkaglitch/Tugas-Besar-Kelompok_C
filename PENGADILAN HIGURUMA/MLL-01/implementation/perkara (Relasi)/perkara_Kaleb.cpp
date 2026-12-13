@@ -58,6 +58,18 @@ adrPerkara findPerkara(ListPerkara LP, string nomor_perkara) {
     return P;
 }
 
+adrPerkara findPerkaraByTerdakwa(ListPerkara LP, string id_terdakwa) {
+    adrPerkara P = LP.first;
+    bool found = false;
+    while (P != nullptr && !found) {
+        if (P->terdakwa != nullptr && P->terdakwa->info.id_terdakwa == id_terdakwa) {
+            found = true;
+        } else {
+            P = P->next;
+        }
+    }
+    return P;
+}
 
 void printInfoPerkara(ListPerkara LP) {
     if (isEmptyPerkara(LP)) {
@@ -76,6 +88,27 @@ void printInfoPerkara(ListPerkara LP) {
             }
             cout << endl;
             P = P->next;
+        }
+    }
+}
+
+void printPerkaraReverse(ListPerkara LP) {
+    if (isEmptyPerkara(LP)) {
+        cout << "   (Belum ada perkara yang ditangani)" << endl;
+    } else {
+        adrPerkara P = LP.last;
+        while (P != nullptr) {
+            cout << "   - No. Perkara: " << P->info.nomor_perkara
+                 << " | Tgl Sidang: " << P->info.tanggal_sidang
+                 << " | Peran: " << P->info.peran_hakim
+                 << " | Status: " << P->info.status_perkara
+                 << " | Biaya: Rp" << P->info.biaya_perkara;
+            if (P->terdakwa != nullptr) {
+                cout << " | Terdakwa: " << P->terdakwa->info.nama
+                     << " (" << P->terdakwa->info.id_terdakwa << ")";
+            }
+            cout << endl;
+            P = P->prev;
         }
     }
 }

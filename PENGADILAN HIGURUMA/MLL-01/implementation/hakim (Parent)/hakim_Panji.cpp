@@ -71,6 +71,37 @@ void insertLastHakim(ListHakim &LH, adrHakim P) {
     }
 }
 
+adrHakim findHakimByPengadilan(ListHakim LH, string pengadilan) {
+    adrHakim P = LH.first;
+    while (P != nullptr && P->info.pengadilan != pengadilan) {
+        P = P->next;
+    }
+    return P;
+}
+
+void printHakimByJabatan(ListHakim LH, string jabatan) {
+    if (isEmptyHakim(LH)) {
+        cout << "Daftar Hakim kosong." << endl;
+    } else {
+        adrHakim P = LH.first;
+        int no = 1;
+        bool found = false;
+        while (P != nullptr) {
+            if (P->info.jabatan == jabatan) {
+                cout << no << ". [" << P->info.id_hakim << "] " << P->info.nama
+                     << " | Jabatan: " << P->info.jabatan
+                     << " | Pengadilan: " << P->info.pengadilan << endl;
+                no = no + 1;
+                found = true;
+            }
+            P = P->next;
+        }
+        if (!found) {
+            cout << "Tidak ada hakim dengan jabatan " << jabatan << "." << endl;
+        }
+    }
+}
+
 infotypeHakim inputDataHakim() {
     infotypeHakim x;
     cout << "ID Hakim   : ";

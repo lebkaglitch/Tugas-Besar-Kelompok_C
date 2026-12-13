@@ -56,6 +56,14 @@ adrHakim findHakim(ListHakim LH, string id_hakim) {
     return P;
 }
 
+adrHakim findHakimByNama(ListHakim LH, string nama) {
+    adrHakim P = LH.first;
+    while (P != nullptr && P->info.nama != nama) {
+        P = P->next;
+    }
+    return P;
+}
+
 void printInfoHakim(ListHakim LH) {
     if (isEmptyHakim(LH)) {
         cout << "Daftar Hakim kosong." << endl;
@@ -68,6 +76,29 @@ void printInfoHakim(ListHakim LH) {
                  << " | Pengadilan: " << P->info.pengadilan << endl;
             no = no + 1;
             P = P->next;
+        }
+    }
+}
+
+void printHakimByPengadilan(ListHakim LH, string pengadilan) {
+    if (isEmptyHakim(LH)) {
+        cout << "Daftar Hakim kosong." << endl;
+    } else {
+        adrHakim P = LH.first;
+        int no = 1;
+        bool found = false;
+        while (P != nullptr) {
+            if (P->info.pengadilan == pengadilan) {
+                cout << no << ". [" << P->info.id_hakim << "] " << P->info.nama
+                     << " | Jabatan: " << P->info.jabatan
+                     << " | Pengadilan: " << P->info.pengadilan << endl;
+                no = no + 1;
+                found = true;
+            }
+            P = P->next;
+        }
+        if (!found) {
+            cout << "Tidak ada hakim di pengadilan " << pengadilan << "." << endl;
         }
     }
 }

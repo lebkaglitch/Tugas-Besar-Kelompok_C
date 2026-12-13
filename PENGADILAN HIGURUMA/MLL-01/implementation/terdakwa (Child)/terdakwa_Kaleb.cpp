@@ -56,6 +56,14 @@ adrTerdakwa findTerdakwa(ListTerdakwa LT, string id_terdakwa) {
     return P;
 }
 
+adrTerdakwa findTerdakwaByNama(ListTerdakwa LT, string nama) {
+    adrTerdakwa P = LT.first;
+    while (P != nullptr && P->info.nama != nama) {
+        P = P->next;
+    }
+    return P;
+}
+
 void printInfoTerdakwa(ListTerdakwa LT) {
     if (isEmptyTerdakwa(LT)) {
         cout << "Daftar Terdakwa kosong." << endl;
@@ -67,6 +75,28 @@ void printInfoTerdakwa(ListTerdakwa LT) {
                  << " | Alamat: " << P->info.alamat << endl;
             no = no + 1;
             P = P->next;
+        }
+    }
+}
+
+void printTerdakwaByAlamat(ListTerdakwa LT, string alamat) {
+    if (isEmptyTerdakwa(LT)) {
+        cout << "Daftar Terdakwa kosong." << endl;
+    } else {
+        adrTerdakwa P = LT.first;
+        int no = 1;
+        bool found = false;
+        while (P != nullptr) {
+            if (P->info.alamat == alamat) {
+                cout << no << ". [" << P->info.id_terdakwa << "] " << P->info.nama
+                     << " | Alamat: " << P->info.alamat << endl;
+                no = no + 1;
+                found = true;
+            }
+            P = P->next;
+        }
+        if (!found) {
+            cout << "Tidak ada terdakwa dengan alamat " << alamat << "." << endl;
         }
     }
 }

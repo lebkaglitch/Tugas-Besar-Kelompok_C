@@ -94,4 +94,20 @@ infotypePerkara inputDataPerkara();
 /* I.S. ~
    F.S. meminta data perkara dari user dan mengembalikannya sebagai infotypePerkara */
 
+adrPerkara findPerkaraByTerdakwa(ListPerkara LP, string id_terdakwa);
+/* I.S. LP terdefinisi
+   F.S. mengembalikan alamat perkara pertama yang terhubung dengan id_terdakwa tertentu, atau nullptr */
+
+adrPerkara findPerkaraByStatus(ListPerkara LP, string status_perkara);
+/* I.S. LP terdefinisi
+   F.S. mengembalikan alamat perkara pertama dengan status_perkara tertentu, atau nullptr */
+
+void printPerkaraReverse(ListPerkara LP);
+/* I.S. LP terdefinisi
+   F.S. menampilkan seluruh data perkara dari belakang ke depan memanfaatkan pointer prev */
+
+void printPerkaraByPeran(ListPerkara LP, string peran_hakim);
+/* I.S. LP terdefinisi
+   F.S. menampilkan seluruh data perkara dengan peran hakim tertentu */
+
 #endif // PERKARA_H_INCLUDED

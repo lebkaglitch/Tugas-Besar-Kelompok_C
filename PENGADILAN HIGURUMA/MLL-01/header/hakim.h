@@ -97,4 +97,20 @@ infotypeHakim inputDataHakim();
 /* I.S. ~
    F.S. meminta data hakim dari user */
 
+adrHakim findHakimByNama(ListHakim LH, string nama);
+/* I.S. LH terdefinisi
+   F.S. mengembalikan alamat elemen hakim pertama yang sesuai nama, atau nullptr jika tidak ditemukan */
+
+adrHakim findHakimByPengadilan(ListHakim LH, string pengadilan);
+/* I.S. LH terdefinisi
+   F.S. mengembalikan alamat elemen hakim pertama yang bertugas di pengadilan tertentu, atau nullptr */
+
+void printHakimByPengadilan(ListHakim LH, string pengadilan);
+/* I.S. LH terdefinisi
+   F.S. menampilkan seluruh data hakim yang bertugas di pengadilan tertentu */
+
+void printHakimByJabatan(ListHakim LH, string jabatan);
+/* I.S. LH terdefinisi
+   F.S. menampilkan seluruh data hakim yang memiliki jabatan tertentu */
+
 #endif // HAKIM_H_INCLUDED

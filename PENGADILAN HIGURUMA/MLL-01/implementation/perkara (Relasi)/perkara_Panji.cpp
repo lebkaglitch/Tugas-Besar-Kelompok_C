@@ -69,6 +69,42 @@ void insertLastPerkara(ListPerkara &LP, adrPerkara P) {
     }
 }
 
+adrPerkara findPerkaraByStatus(ListPerkara LP, string status_perkara) {
+    adrPerkara P = LP.first;
+    while (P != nullptr && P->info.status_perkara != status_perkara) {
+        P = P->next;
+    }
+    return P;
+}
+
+void printPerkaraByPeran(ListPerkara LP, string peran_hakim) {
+    if (isEmptyPerkara(LP)) {
+        cout << "   (Belum ada perkara yang ditangani)" << endl;
+    } else {
+        adrPerkara P = LP.first;
+        bool found = false;
+        while (P != nullptr) {
+            if (P->info.peran_hakim == peran_hakim) {
+                cout << "   - No. Perkara: " << P->info.nomor_perkara
+                     << " | Tgl Sidang: " << P->info.tanggal_sidang
+                     << " | Peran: " << P->info.peran_hakim
+                     << " | Status: " << P->info.status_perkara
+                     << " | Biaya: Rp" << P->info.biaya_perkara;
+                if (P->terdakwa != nullptr) {
+                    cout << " | Terdakwa: " << P->terdakwa->info.nama
+                         << " (" << P->terdakwa->info.id_terdakwa << ")";
+                }
+                cout << endl;
+                found = true;
+            }
+            P = P->next;
+        }
+        if (!found) {
+            cout << "   (Tidak ada perkara dengan peran " << peran_hakim << ")" << endl;
+        }
+    }
+}
+
 infotypePerkara inputDataPerkara() {
     infotypePerkara x;
     cout << "Nomor Perkara  : ";
