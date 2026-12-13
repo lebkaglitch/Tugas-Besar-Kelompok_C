@@ -26,14 +26,6 @@ void dealokasiPerkara(adrPerkara &P) {
     }
 }
 
-adrPerkara findPerkara(ListPerkara LP, string nomor_perkara) {
-    adrPerkara P = LP.first;
-    while (P != nullptr && P->info.nomor_perkara != nomor_perkara) {
-        P = P->next;
-    }
-    return P;
-}
-
 void insertFirstPerkara(ListPerkara &LP, adrPerkara P) {
     if (P != nullptr) {
         P->prev = nullptr;

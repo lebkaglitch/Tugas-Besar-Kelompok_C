@@ -23,14 +23,6 @@ void dealokasiTerdakwa(adrTerdakwa &P) {
     }
 }
 
-adrTerdakwa findTerdakwa(ListTerdakwa LT, string id_terdakwa) {
-    adrTerdakwa P = LT.first;
-    while (P != nullptr && P->info.id_terdakwa != id_terdakwa) {
-        P = P->next;
-    }
-    return P;
-}
-
 void insertFirstTerdakwa(ListTerdakwa &LT, adrTerdakwa P) {
     if (P != nullptr) {
         if (isEmptyTerdakwa(LT)) {

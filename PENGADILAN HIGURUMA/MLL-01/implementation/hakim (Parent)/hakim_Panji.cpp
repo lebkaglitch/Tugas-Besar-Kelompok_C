@@ -35,14 +35,6 @@ void dealokasiHakim(adrHakim &P) {
     }
 }
 
-adrHakim findHakim(ListHakim LH, string id_hakim) {
-    adrHakim P = LH.first;
-    while (P != nullptr && P->info.id_hakim != id_hakim) {
-        P = P->next;
-    }
-    return P;
-}
-
 void insertFirstHakim(ListHakim &LH, adrHakim P) {
     if (P != nullptr) {
         if (isEmptyHakim(LH)) {

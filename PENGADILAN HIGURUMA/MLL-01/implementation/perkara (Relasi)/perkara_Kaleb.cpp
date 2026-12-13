@@ -50,6 +50,15 @@ void deleteLastPerkara(ListPerkara &LP, adrPerkara &P) {
     }
 }
 
+adrPerkara findPerkara(ListPerkara LP, string nomor_perkara) {
+    adrPerkara P = LP.first;
+    while (P != nullptr && P->info.nomor_perkara != nomor_perkara) {
+        P = P->next;
+    }
+    return P;
+}
+
+
 void printInfoPerkara(ListPerkara LP) {
     if (isEmptyPerkara(LP)) {
         cout << "   (Belum ada perkara yang ditangani)" << endl;

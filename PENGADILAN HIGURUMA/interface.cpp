@@ -1,6 +1,9 @@
 #include "interface.h"
+#include <cstdlib>
+
 
 void tampilkanSemuaData(ListHakim LH, ListTerdakwa LT, BST T) {
+    system("cls");
     cout << "\n================ DAFTAR HAKIM (PARENT - SLL) ================" << endl;
     printInfoHakim(LH);
 
@@ -29,6 +32,7 @@ void tampilkanSemuaData(ListHakim LH, ListTerdakwa LT, BST T) {
 }
 
 void menuHakim(ListHakim &LH) {
+    system("cls");
     int pilih = -1;
     while (pilih != 0) {
         cout << "\n--- MENU HAKIM (PARENT - SLL) ---" << endl;
@@ -94,6 +98,7 @@ void menuHakim(ListHakim &LH) {
 }
 
 void menuTerdakwa(ListTerdakwa &LT, ListHakim LH) {
+    system("cls");
     int pilih = -1;
     while (pilih != 0) {
         cout << "\n--- MENU TERDAKWA (CHILD - SLL) ---" << endl;
@@ -161,6 +166,7 @@ void menuTerdakwa(ListTerdakwa &LT, ListHakim LH) {
 }
 
 void menuPerkara(ListHakim &LH, ListTerdakwa LT) {
+    system("cls");
     int pilih = -1;
     while (pilih != 0) {
         cout << "\n--- MENU PENANGANAN PERKARA (RELASI - DLL) ---" << endl;
@@ -261,6 +267,7 @@ void menuPerkara(ListHakim &LH, ListTerdakwa LT) {
 }
 
 void menuPutusan(BST &T) {
+    system("cls");
     int pilih = -1;
     while (pilih != 0) {
         cout << "\n--- MENU PUTUSAN PERSIDANGAN (BST) ---" << endl;
@@ -347,6 +354,7 @@ void menuPutusan(BST &T) {
 }
 
 void menuKhusus(ListHakim &LH, ListTerdakwa &LT, BST &T) {
+    system("cls");
     int pilih = -1;
     while (pilih != 0) {
         cout << "\n--- MENU FUNGSIONAL KHUSUS (STUDI KASUS) ---" << endl;
@@ -373,6 +381,7 @@ void menuKhusus(ListHakim &LH, ListTerdakwa &LT, BST &T) {
 }
 
 void menuBonus(ListHakim &LH, ListTerdakwa &LT, BST &T) {
+    system("cls");
     int pilih = -1;
     while (pilih != 0) {
         cout << "\n--- MENU FUNGSIONAL TAMBAHAN (BONUS) ---" << endl;
@@ -396,6 +405,7 @@ void menuBonus(ListHakim &LH, ListTerdakwa &LT, BST &T) {
 }
 
 void menu(ListHakim &LH, ListTerdakwa &LT, BST &T) {
+    system("cls");
     int pilih = -1;
     while (pilih != 0) {
         cout << "\n=============================================" << endl;

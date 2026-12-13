@@ -48,6 +48,14 @@ void deleteLastTerdakwa(ListTerdakwa &LT, adrTerdakwa &P) {
     }
 }
 
+adrTerdakwa findTerdakwa(ListTerdakwa LT, string id_terdakwa) {
+    adrTerdakwa P = LT.first;
+    while (P != nullptr && P->info.id_terdakwa != id_terdakwa) {
+        P = P->next;
+    }
+    return P;
+}
+
 void printInfoTerdakwa(ListTerdakwa LT) {
     if (isEmptyTerdakwa(LT)) {
         cout << "Daftar Terdakwa kosong." << endl;
