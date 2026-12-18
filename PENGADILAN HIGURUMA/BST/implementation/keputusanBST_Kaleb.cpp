@@ -73,7 +73,12 @@ void printInOrder(adrPutusan root) {
 void printPreOrder(adrPutusan root) {
     if (root != nullptr) {
         cout << "[" << root->info.nomor_putusan << "] Perkara: " << root->info.nomor_perkara
-             << " | Keputusan: " << root->info.hasil_keputusan << endl;
+             << " | Hakim: " << root->info.id_hakim
+             << " | Terdakwa: " << root->info.id_terdakwa
+             << " | Tgl: " << root->info.tanggal_putusan
+             << " | Keputusan: " << root->info.hasil_keputusan
+             << " (" << root->info.jenis_hukuman << ")"
+             << " | Banding: " << root->info.status_banding << endl;
         printPreOrder(root->left);
         printPreOrder(root->right);
     }
@@ -84,7 +89,12 @@ void printPostOrder(adrPutusan root) {
         printPostOrder(root->left);
         printPostOrder(root->right);
         cout << "[" << root->info.nomor_putusan << "] Perkara: " << root->info.nomor_perkara
-             << " | Keputusan: " << root->info.hasil_keputusan << endl;
+             << " | Hakim: " << root->info.id_hakim
+             << " | Terdakwa: " << root->info.id_terdakwa
+             << " | Tgl: " << root->info.tanggal_putusan
+             << " | Keputusan: " << root->info.hasil_keputusan
+             << " (" << root->info.jenis_hukuman << ")"
+             << " | Banding: " << root->info.status_banding << endl;
     }
 }
 
